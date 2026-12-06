@@ -2141,7 +2141,7 @@ body:has(#portfolioPage:target) #homePage{display:none!important}
 <body>
 <div class="floating-bg a">🐈</div><div class="floating-bg b">🍰</div><div class="floating-bg c">🍓</div><div class="floating-bg d">🐾</div><div class="floating-bg e">🧁</div>
 <div class="page-shell">
-<header class="topbar" id="topbar"><div aria-label="Deary Puff" class="brand-mini"><a aria-label="เข้าสู่ระบบแอดมิน" class="brand-avatar admin-login-trigger" href="#adminLoginOverlay" title="เข้าสู่ระบบแอดมิน">🐰</a><span>Deary Puff</span></div><input aria-label="เปิดหรือปิดเมนู" class="dp-menu-state" id="dpMenuToggle" type="checkbox"/>
+<header class="topbar" id="topbar"><div aria-label="Deary Puff" class="brand-mini"><a aria-label="เข้าสู่ระบบแอดมิน" class="brand-avatar admin-login-trigger" href="#adminLoginOverlay" title="เข้าสู่ระบบแอดมิน" onclick="if(window.dpAdminUser){window.dpAdminSignOut();return false;}">🐰</a><span>Deary Puff</span></div><input aria-label="เปิดหรือปิดเมนู" class="dp-menu-state" id="dpMenuToggle" type="checkbox"/>
 <label aria-label="เปิดเมนู" class="menu-toggle dp-menu-trigger" for="dpMenuToggle" role="button" tabindex="0">
 <svg aria-hidden="true" class="dp-hamburger-svg" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
 </label>
@@ -2210,18 +2210,26 @@ body:has(#portfolioPage:target) #homePage{display:none!important}
 <div class="music-info dp-music-info">
 <b class="music-title-marquee" id="musicTrackTitle"><span class="music-title-track">🌸 ✨ 🐰 💗 ยิ้มอันตราย 💗 🐰 ✨ 🌸　🌸 ✨ 🐰 💗 ยิ้มอันตราย 💗 🐰 ✨ 🌸　</span></b>
 <div class="dp-music-controls">
-<button aria-label="เพลงก่อนหน้า" class="dp-track-btn" id="musicPrevButton" title="ย้อนต้นเพลง" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 5v14M19 6 8 12l11 6V6Z"></path></svg>
-</button>
-<button aria-label="เล่นเพลง" class="play dp-main-play" id="musicPlayButton" type="button">
-<svg aria-hidden="true" class="dp-play-icon" viewbox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5v-13Z"></path></svg>
-</button>
-<button aria-label="เพลงถัดไป" class="dp-track-btn" id="musicNextButton" title="เริ่มเพลงใหม่" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18 5v14M5 6l11 6-11 6V6Z"></path></svg>
-</button>
-<button aria-label="เล่นซ้ำ" aria-pressed="false" class="dp-track-btn dp-repeat-btn" id="musicRepeatButton" title="เล่นซ้ำ" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"></path></svg>
-</button>
+  <button type="button" class="dp-track-btn"
+    id="musicPrevButton" aria-label="ย้อนต้นเพลง">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 5v14M19 6 8 12l11 6V6Z"/>
+    </svg>
+  </button>
+
+  <button type="button" class="play dp-main-play"
+    id="musicPlayButton" aria-label="เล่นเพลง">
+    <svg class="dp-play-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5 19 12 8 18.5v-13Z"/>
+    </svg>
+  </button>
+
+  <button type="button" class="dp-track-btn"
+    id="musicNextButton" aria-label="เริ่มเพลงใหม่">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 5v14M5 6l11 6-11 6V6Z"/>
+    </svg>
+  </button>
 </div>
 <div class="music-timeline dp-music-timeline">
 <span id="musicCurrent">0:00</span>
@@ -2585,11 +2593,11 @@ body:has(#portfolioPage:target) #homePage{display:none!important}
 <h2 id="adminLoginTitle">โหมดแอดมิน</h2>
 <a aria-label="ปิด" class="admin-login-close" href="#home">×</a>
 </div>
-<p>กรอกรหัสผ่านเพื่อเข้าสู่หลังบ้าน</p>
+<p>กรอกรหัสผ่านแอดมิน เพื่อเข้าสู่ระบบหลังบ้าน</p>
 <form id="adminLoginForm" onsubmit="submitAdminLogin(event)">
-<input aria-label="รหัสผ่านแอดมิน" autocomplete="current-password" id="adminPasswordInput" placeholder="รหัสผ่านแอดมิน" type="password" required/>
-<button class="admin-login-submit" id="adminLoginSubmit" type="submit" onclick="alert('ปุ่มทำงาน')">🔑 เข้าสู่ระบบแอดมิน</button>
-<p class="admin-login-message" id="adminLoginMessage" role="status" aria-live="polite"></p>
+<input aria-label="รหัสผ่านแอดมิน" autocomplete="current-password" id="adminPasswordInput" placeholder="กรอกรหัสผ่านแอดมิน" type="password"/>
+<button class="admin-login-submit" type="submit">🔑 เข้าสู่ระบบแอดมิน</button>
+<p class="admin-login-message" id="adminLoginMessage" role="status"></p>
 </form>
 </section>
 </div>
@@ -2612,12 +2620,10 @@ window.closeAdminLogin=function(){
  overlay.style.setProperty('display','none','important');
  overlay.setAttribute('aria-hidden','true');
 };
-window.submitAdminLogin=function(event){
+function submitAdminLogin(event){
  event.preventDefault();
- if(window.dpFirebaseAdminLogin){window.dpFirebaseAdminLogin();return;}
- const message=document.getElementById('adminLoginMessage');
- if(message)message.textContent='กำลังเตรียมระบบเข้าสู่ระบบ กรุณารอสักครู่แล้วลองใหม่';
-};
+ document.getElementById('adminLoginMessage').textContent='หน้าต่างเข้าสู่ระบบพร้อมแล้ว แต่ยังไม่ได้เชื่อมต่อระบบตรวจสอบรหัสผ่านแอดมิน';
+}
 document.getElementById('adminLoginOverlay').addEventListener('click',function(event){
  if(event.target===this)closeAdminLogin();
 });
@@ -3726,139 +3732,3 @@ body.pet-popup-open{overflow:hidden}
   display: none !important;
 }
 </style>
-
-
-<!-- Firebase Authentication: Deary Puff single-admin sign-in (Compat SDK for wider WebView support) -->
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"
-        onerror="window.dpFirebaseLoadFailed && window.dpFirebaseLoadFailed()"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"
-        onerror="window.dpFirebaseLoadFailed && window.dpFirebaseLoadFailed()"></script>
-<script>
-(function () {
-  'use strict';
-  const ADMIN_EMAIL = 'dearypuff@gmail.com';
-  const ADMIN_UID = 'BJrKHBKM8aPCmKmmuX1tXPtd9R42';
-  const firebaseConfig = {
-    apiKey: 'AIzaSyAoDl5lXqjEmOX9VA5cSIwqhiop0L8vsZQ',
-    authDomain: 'dearypuff-c2e5b.firebaseapp.com',
-    projectId: 'dearypuff-c2e5b',
-    storageBucket: 'dearypuff-c2e5b.firebasestorage.app',
-    messagingSenderId: '686300459712',
-    appId: '1:686300459712:web:875a8d8c71eaaf2f433325',
-    measurementId: 'G-T00787D3BG'
-  };
-
-  const message = (value) => {
-    const el = document.getElementById('adminLoginMessage');
-    if (el) el.textContent = value;
-  };
-  const button = () => document.getElementById('adminLoginSubmit');
-  let auth = null;
-  let ready = false;
-  let loadingFailed = false;
-
-  window.dpFirebaseLoadFailed = function () {
-    loadingFailed = true;
-    ready = false;
-    message('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้าเว็บ');
-  };
-
-  function friendlyError(error) {
-    const code = error && error.code ? error.code : '';
-    const messages = {
-      'auth/invalid-credential': 'รหัสผ่านไม่ถูกต้อง',
-      'auth/wrong-password': 'รหัสผ่านไม่ถูกต้อง',
-      'auth/user-not-found': 'ไม่พบบัญชีแอดมิน',
-      'auth/too-many-requests': 'ลองเข้าสู่ระบบหลายครั้งเกินไป กรุณารอสักครู่',
-      'auth/network-request-failed': 'เชื่อมต่ออินเทอร์เน็ตไม่ได้ กรุณาลองใหม่',
-      'auth/unauthorized-domain': 'โดเมนนี้ยังไม่ได้รับอนุญาตใน Firebase Authentication',
-      'auth/operation-not-allowed': 'ยังไม่ได้เปิดใช้งาน Email/Password ใน Firebase Authentication',
-      'auth/invalid-api-key': 'Firebase API Key ไม่ถูกต้อง',
-      'auth/app-not-authorized': 'เว็บไซต์นี้ยังไม่ได้รับอนุญาตให้ใช้ Firebase'
-    };
-    return messages[code] || ('เข้าสู่ระบบไม่สำเร็จ' + (code ? ' (' + code + ')' : ' กรุณาลองใหม่'));
-  }
-
-  window.dpFirebaseAdminLogin = async function () {
-    const passwordEl = document.getElementById('adminPasswordInput');
-    const password = passwordEl ? passwordEl.value : '';
-    const submit = button();
-
-    if (!password) { message('กรุณากรอกรหัสผ่าน'); return; }
-    if (loadingFailed || !window.firebase) {
-      message('ระบบ Firebase ยังโหลดไม่สำเร็จ กรุณารีเฟรชหน้าเว็บและลองอีกครั้ง');
-      return;
-    }
-    if (!ready || !auth) {
-      message('กำลังเชื่อมต่อระบบ กรุณารอสักครู่แล้วกดเข้าสู่ระบบอีกครั้ง');
-      return;
-    }
-
-    if (submit) { submit.disabled = true; submit.textContent = 'กำลังตรวจสอบ...'; }
-    message('กำลังตรวจสอบรหัสผ่าน...');
-    try {
-      const credential = await auth.signInWithEmailAndPassword(ADMIN_EMAIL, password);
-      if (!credential.user || credential.user.uid !== ADMIN_UID ||
-          (credential.user.email || '').toLowerCase() !== ADMIN_EMAIL) {
-        await auth.signOut();
-        message('บัญชีนี้ไม่ได้รับอนุญาตให้เข้าหลังบ้าน');
-        return;
-      }
-      window.dpAdminUser = credential.user;
-      message('เข้าสู่ระบบสำเร็จ');
-      if (passwordEl) passwordEl.value = '';
-      window.dispatchEvent(new CustomEvent('dp-admin-login', {
-        detail: { uid: credential.user.uid }
-      }));
-      setTimeout(function () {
-        if (typeof window.closeAdminLogin === 'function') window.closeAdminLogin();
-      }, 500);
-    } catch (error) {
-      message(friendlyError(error));
-      console.error('Deary Puff admin sign-in error:', error);
-    } finally {
-      if (submit) { submit.disabled = false; submit.textContent = '🔑 เข้าสู่ระบบแอดมิน'; }
-    }
-  };
-
-  window.dpAdminSignOut = async function () {
-    if (auth) await auth.signOut();
-    window.dpAdminUser = null;
-    window.dispatchEvent(new CustomEvent('dp-admin-logout'));
-  };
-
-  try {
-    if (!window.firebase || !window.firebase.initializeApp) {
-      window.dpFirebaseLoadFailed();
-      return;
-    }
-    const app = window.firebase.apps && window.firebase.apps.length
-      ? window.firebase.app()
-      : window.firebase.initializeApp(firebaseConfig);
-    auth = app.auth();
-    window.dpFirebaseAuth = auth;
-    window.dpAdminUser = null;
-    auth.onAuthStateChanged(async function (user) {
-      if (user && user.uid === ADMIN_UID &&
-          (user.email || '').toLowerCase() === ADMIN_EMAIL) {
-        window.dpAdminUser = user;
-        window.dispatchEvent(new CustomEvent('dp-admin-session-restored', {
-          detail: { uid: user.uid }
-        }));
-      } else {
-        window.dpAdminUser = null;
-        if (user) {
-          try { await auth.signOut(); } catch (e) { console.error(e); }
-        }
-      }
-    }, function (error) {
-      message(friendlyError(error));
-    });
-    ready = true;
-  } catch (error) {
-    loadingFailed = true;
-    message(friendlyError(error));
-    console.error('Deary Puff Firebase initialization error:', error);
-  }
-})();
-</script>
